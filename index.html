@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2300274c'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffcb05' font-family='sans-serif' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+  <title>Matthew Luellen, Business Analytics Portfolio</title>
+  <meta name="description" content="Matthew Luellen. Seven years in fintech, now finishing a business analytics master's at Michigan Ross. I build analyses and small AI tools that answer one business question each." />
+  <meta property="og:title" content="Matthew Luellen, Business Analytics Portfolio" />
+  <meta property="og:description" content="Seven years in fintech, now finishing a business analytics master's at Michigan Ross. I build analyses and small AI tools that answer one business question each." />
+  <meta property="og:url" content="https://matthewluellen-crypto.github.io/projects/" />
+  <meta property="og:image" content="https://matthewluellen-crypto.github.io/projects/images/social-preview.png" />
+  <meta property="og:image:alt" content="Chart: reviewing 2% of card transactions catches 81% of fraud" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("ml-portfolio-theme"); } catch (e) {}
+      if (saved !== "light" && saved !== "dark") {
+        saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="identity" href="#top">Matthew Luellen</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#work">Featured</a>
+        <a href="#all">All projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+      </nav>
+      <button class="theme-btn" id="theme-toggle" type="button" hidden>Dark mode</button>
+    </div>
+  </header>
+
+  <div class="shell" id="top">
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to Analytics &amp; Sales roles, March to May 2027</p>
+          <h1 id="hero-title">Analytics &amp; AI tools built around one business question.</h1>
+          <p class="hero-copy">I spent seven years in fintech, in sales, customer success and operations roles at TIFIN, Nitrogen Wealth and Personal Capital. Now I'm finishing a business analytics master's at Michigan Ross. I use R, Python and AI agents to answer questions a business can act on.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#work">See the projects</a>
+            <a class="btn ghost" href="Matthew_Luellen_Resume.pdf">Resume (PDF)</a>
+            <a class="btn ghost" href="https://github.com/matthewluellen-crypto">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/matthewluellen">LinkedIn</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <img class="portrait" src="images/matthew-luellen.webp" alt="Matthew Luellen" width="560" height="560" />
+          <img class="ross-logo" src="images/michigan-ross.webp" alt="Michigan Ross" width="1141" height="109" />
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Headline results">
+        <a class="stat" href="#distill"><span class="stat-kicker">Distill (AI Prototype)</span><b>101 / 0</b><span>numbers checked against source data with 0 mismatches, plus a live $3.50 catch &amp; fix</span></a>
+        <a class="stat" href="#fraud"><span class="stat-kicker">Fraud Detection</span><b>87%</b><span>of card fraud caught without a single fraud label, reviewing 7.5% of transactions</span></a>
+        <a class="stat" href="#credit"><span class="stat-kicker">Credit Risk</span><b>59.3%</b><span>default rate in 1 of 4 cardholder segments, against a 21.8% average</span></a>
+        <a class="stat" href="#names"><span class="stat-kicker">Live R Shiny App</span><b>2,617</b><span>baby names clustered into 4 popularity life cycles across 32 years of U.S. births</span></a>
+      </section>
+
+      <section id="work" aria-labelledby="work-title">
+        <div class="work-head">
+          <h2 id="work-title">Featured Projects</h2>
+          <div class="jump-bar" aria-label="Jump to featured project">
+            <a class="jump-pill" href="#distill">Distill (AI Pipeline)</a>
+            <a class="jump-pill" href="#fraud">Fraud Detection (87%)</a>
+            <a class="jump-pill" href="#credit">Credit Default (59.3%)</a>
+            <a class="jump-pill" href="#names">Name Checker (Live App)</a>
+            <a class="jump-pill" href="#icp">ICP Finder (Sales Agent)</a>
+          </div>
+        </div>
+
+        <article class="project" id="distill" aria-labelledby="distill-title">
+          <span class="project-num">Personal build · macOS app (work in progress, show only)</span>
+          <h3 id="distill-title">Distill: Better prompts first, visible checking before you trust the answer</h3>
+          <p class="opening">Most AI tools hide the prompt they actually ran and ask you to trust the answer on faith. Distill puts the prompt summary up front, lets a second model try to break the draft with proof, and only taps you when there is a real judgment call.</p>
+          <div class="project-lead">
+            <div class="visual">
+              <div class="shot">
+                <div class="distill-tabs" role="tablist" aria-label="Distill live screenshots">
+                  <button class="distill-tab" type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Prompt &amp; PASS (101/0)</button>
+                  <button class="distill-tab" type="button" role="tab" id="tab-catch" aria-controls="panel-catch" aria-selected="false">Live $3.50 Catch &amp; Fix</button>
+                  <button class="distill-tab" type="button" role="tab" id="tab-outputs" aria-controls="panel-outputs" aria-selected="false">Matched Page &amp; Report</button>
+                </div>
+                <div class="distill-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+                  <a class="zoom" href="images/distill-conversation.webp" title="Open full size"><img src="images/distill-conversation.webp" alt="Distill conversation view showing PASS verdict, 101 numbers compared with 0 mismatches, Week total $419.00, The prompt summary with collapsed full prompt, and Open page and Open report pills" width="1450" height="966" loading="lazy" /></a>
+                  <p class="shot-cap"><b>Prompt-making first, then visible checking.</b> Distill turns one plain ask and a messy Excel file into a structured prompt on top, pauses for a duplicate-row question ($419.00 vs $464.00), checks 101 numbers against the source sheet with 0 mismatches, and links the finished page and report as clean document pills.</p>
+                </div>
+                <div class="distill-panel" id="panel-catch" role="tabpanel" aria-labelledby="tab-catch" hidden>
+                  <a class="zoom" href="images/distill-catch-and-fix.webp" title="Open full size"><img src="images/distill-catch-and-fix.webp" alt="Distill conversation showing Distill Checker asking for a fix on an unverified $3.50 figure, Claude Builder revising, and Gemini Checker signing off PASS" width="1450" height="966" loading="lazy" /></a>
+                  <p class="shot-cap"><b>Real catch, builder fix, second-model sign-off.</b> Distill's automated number check overrules a PASS when a $3.50 figure does not trace to a saved calculation. Claude revises the output, and Gemini re-checks the updated page before signing off PASS.</p>
+                </div>
+                <div class="distill-panel" id="panel-outputs" role="tabpanel" aria-labelledby="tab-outputs" hidden>
+                  <div class="distill-pair">
+                    <a class="zoom" href="images/distill-page.webp" title="Open full size"><img src="images/distill-page.webp" alt="Finished Flower Stall staff page showing $419.00 total, Wreath $175.00, Saturday $133.00, and ranked item bars" width="1100" height="733" loading="lazy" /></a>
+                    <a class="zoom" href="images/distill-report.webp" title="Open full size"><img src="images/distill-report.webp" alt="Rendered Flower Stall report showing PASS badge, matching $419.00 KPI tiles, and ranked rows with Potted Fern marked no recorded total" width="1100" height="733" loading="lazy" /></a>
+                  </div>
+                  <p class="shot-cap"><b>One matched run, two clear documents.</b> Open page gives a 10-second shareable summary; Open report expands "How it was worked out" under every number so nothing is a black box.</p>
+                </div>
+              </div>
+            </div>
+            <div class="lead-side">
+              <p class="takeaway">Prompt-making first. Separate models build and challenge the work with proof.<span>Built as a local macOS app (Swift + Python stdlib) so anyone can drop in a messy spreadsheet, notes, code, or decision trade-off, without copy-pasting between terminals. Nothing in AI is 100% accurate; visible checking is what builds confidence.</span></p>
+              <p class="question"><b>Question:</b> Can a local Mac app make everyday AI work trustworthy enough for non-technical people by separating planning, building, and independent checking?</p>
+              <div class="tags"><span class="tag">Python stdlib</span><span class="tag">Swift WKWebView</span><span class="tag">Claude + Gemini + Codex</span><span class="tag">Automated verification</span></div>
+              <div class="proj-links">
+                <a class="btn small" href="https://matthewluellen-crypto.github.io/distill01/">Open Live Distill Showcase</a>
+              </div>
+            </div>
+          </div>
+          <details class="more"><summary>How I did it and what it can't tell you</summary>
+            <div class="details">
+            <h4>How it works</h4>
+            <ul>
+              <li>Runs 100% locally on macOS with Python's standard library (no cloud backend, no third-party database, source files kept read-only).</li>
+              <li>Shapes one plain ask into a clean brief on top ("The prompt") with the full prompt tucked underneath so there is never a wall of text.</li>
+              <li>Splits Planner, Builder, and Checker across separate local model runners (Claude, Gemini, Codex), with a deterministic Python number-trace check that overrules a PASS whenever a number cannot be traced to the source file.</li>
+              <li>Uses a proof-based debate loop: Round 1 blind check, explicit "Changed X because Y" / "Kept X because Y" lines, and a clickable tie-breaker pause whenever models hit a human preference trade-off.</li>
+              <li>Guardrails everywhere: same-model runs are labeled with an amber "Same-model check" badge (never called independent), rate limits are labeled plainly, and unchecked replies are marked "Not checked".</li>
+            </ul>
+            <h4>What it can't tell you</h4>
+            <ul>
+              <li>In-house personal prototype: public to show and talk about, not released, and no public download.</li>
+              <li>Nothing in AI is 100% accurate. Multi-model checking and source-number checks catch real mistakes, and you should still spot-check key figures against your original file.</li>
+              <li>Requires your own local CLI tools on macOS; verification catches arithmetic and traceability errors, while judging what matters for your business still belongs to the human.</li>
+            </ul>
+          </div></details>
+        </article>
+
+        <article class="project" id="fraud" aria-labelledby="fraud-title">
+          <span class="project-num">MBAN 556 · solo project</span>
+          <h3 id="fraud-title">Finding Fraud Without Labels</h3>
+          <p class="opening">A bank wanted to catch new kinds of card fraud before anyone had labelled them. Reviewing the top 2% of transactions caught 81%.</p>
+          <div class="project-lead">
+            <div class="visual">
+              <div class="shot">
+                <a class="zoom" href="images/fraud-catch-rate.webp" title="Open full size"><img src="images/fraud-catch-rate.webp" alt="Line chart of fraud catch rate against share of transactions sent to review. Mahalanobis distance, Isolation Forest and KNN all climb steeply; marked points show reviewing 2% of transactions catches 81% of fraud, and reviewing 7.5% catches 87% on held-out test data. Random flagging is a shallow dashed line." width="1672" height="1057" loading="lazy" /></a>
+                <p class="shot-cap"><b>The catch-rate curve.</b> How much fraud each method catches for the share of transactions sent to review (the cost). Mahalanobis distance climbs fastest. Random flagging catches only as much as it reviews.</p>
+              </div>
+            </div>
+            <div class="lead-side">
+              <p class="takeaway">87% of fraud caught without a single fraud label.<span>Held-out test data, reviewing 7.5% of transactions. At the cheapest setting, reviewing the top 2% catches 81%. My recommendation: add an unsupervised screening layer that scores every transaction.</span></p>
+              <p class="question"><b>Question:</b> Can a large U.S. bank catch card fraud before investigators have labelled it, just by spotting the transactions that don't look like the rest?</p>
+              <div class="tags"><span class="tag">R</span><span class="tag">Anomaly detection</span><span class="tag">Mahalanobis distance</span><span class="tag">Isolation Forest</span></div>
+            </div>
+          </div>
+          <details class="more"><summary>How I did it and what it can't tell you</summary>
+            <div class="details">
+            <h4>Why it matters</h4>
+            <p>Supervised fraud systems learn only from fraud that's already confirmed, so they miss new schemes and wait weeks for labels. Fraud is also rare (about 1 in 580 transactions here), so every flagged transaction costs a review. A method has to pay for itself in reviews, not just catches.</p>
+            <h4>How I did it</h4>
+            <ul>
+              <li><b>Data:</b> 284,807 public card transactions from European cardholders over two days in September 2013 (Kaggle). That's 28 anonymous principal-component fields plus Amount. I locked the fraud label away until the end and used it only to grade the methods.</li>
+              <li>One-column outlier rules first: IQR, percentiles, z-score, Grubbs and Rosner tests.</li>
+              <li>Multi-column anomaly scores: Mahalanobis distance, KNN distance, and Isolation Forest.</li>
+              <li>PCA, and K-means to look for fraud clusters (it found none).</li>
+              <li>A cost curve to choose the review cutoff, then a held-out test on the full dataset.</li>
+              <li>When all three detectors agree, the queue is under 0.5% of transactions but holds 52% of all fraud, about 5 false alarms per catch. I'd work that queue first.</li>
+            </ul>
+            <h4>What it can't tell you</h4>
+            <ul>
+              <li>It's a proof of concept on public data from 2013 covering two days. A rollout would need re-tuning and validation on a bank's own recent transactions.</li>
+              <li>The 28 fields are anonymous principal components, so the reason behind a flag is hard to explain to an investigator.</li>
+              <li>The curve was traced on a 25% sample. The 87% point comes from the separate held-out test.</li>
+            </ul>
+          </div></details>
+        </article>
+
+        <article class="project" id="credit" aria-labelledby="credit-title">
+          <span class="project-num">MBAN 556 · solo study</span>
+          <h3 id="credit-title">Who Defaults on Their Credit Card?</h3>
+          <p class="opening">I grouped 3,000 cardholders by how they use their cards. The groups are useful for deciding who to call first. They're not a default predictor, and I say so below.</p>
+          <div class="project-lead">
+            <div class="visual">
+              <div class="shot">
+                <a class="zoom" href="images/credit-default-groups.webp" title="Open full size"><img src="images/credit-default-groups.webp" alt="Default rate by K-means group: Stretched and late 59.3% (393 people), Dormant 25.0% (368), Pays it off 14.9% (727), Carries a big balance 14.6% (1,512), against a 21.8% average. Right: confusion matrix for flagging the two riskier groups: 325 defaulters caught, 329 missed, 436 false alarms, 1,910 correctly cleared." width="1800" height="917" loading="lazy" /></a>
+                <p class="shot-cap"><b>Default rates by group, and what flagging actually catches.</b> "Stretched and late" defaults at 59.3%. The confusion matrix shows what flagging by group catches and misses.</p>
+              </div>
+            </div>
+            <div class="lead-side">
+              <p class="takeaway">59%: the default rate in 1 of 4 cardholder kinds, against a 21.8% average.<span>But the groups rank risk. They don't pick out defaulters. Flagging the two riskier groups catches 325 of 654 defaulters (50%) with 436 false alarms, and a single column ("late in September") does at least as well. I'd use the groups to prioritise outreach, and payment status for the yes or no call.</span></p>
+              <p class="question"><b>Question:</b> Do a bank's cardholders fall into distinct kinds, and can those kinds tell the bank who will default next month?</p>
+              <div class="tags"><span class="tag">R</span><span class="tag">K-means</span><span class="tag">MICE imputation</span><span class="tag">PCA</span></div>
+            </div>
+          </div>
+          <details class="more"><summary>How I did it and what it can't tell you</summary>
+            <div class="details">
+            <h4>Why it matters</h4>
+            <p>A bank wants to step in before a customer misses payments (calls, payment plans, holding limit increases). If customer groups line up with default risk, the bank can target that work. But a grouping that only looks useful wastes calls on people who would have paid, and misses people who won't.</p>
+            <h4>How I did it</h4>
+            <ul>
+              <li><b>Data:</b> 3,000 cardholders from a Taiwanese bank in 2005: limits, six months of bills, payments and payment status (course dataset).</li>
+              <li>Missing-data analysis: the blank credit-limit column turned out to be a warning sign in itself. I filled blanks with MICE, and checked it against complete cases, mean, regression, kNN, bagged-tree and random-forest fills.</li>
+              <li>Outliers screened with seven methods. I kept every extreme case and explained it.</li>
+              <li>Signed-log money values, PCA to 90% of the variation, then K-means with k chosen by elbow, gap and silhouette plus business use. I cross-checked with Ward, DIANA and DBSCAN.</li>
+              <li>Confusion matrices scored for k = 2 to 6 and against simple baselines.</li>
+            </ul>
+            <h4>What it can't tell you</h4>
+            <ul>
+              <li>One bank, one year (2005).</li>
+              <li>Thresholds were picked on the same answer key the scores are measured against, so the confusion scores are a best case, not a test on new people.</li>
+              <li>Group boundaries are choices: DBSCAN sees one continuous crowd.</li>
+            </ul>
+          </div></details>
+        </article>
+
+        <article class="project" id="names" aria-labelledby="names-title">
+          <span class="project-num">MBAN 556 · Group 9 · live app</span>
+          <h3 id="names-title">Baby Name Life Cycles + the Name Checker</h3>
+          <p class="team-line">Team: Group 9 · My part: wrote the question-evaluation script, built and deployed the Name Checker app.</p>
+          <p class="opening">Parents ask whether a name is rising or has already peaked. I grouped names by the shape of their popularity, then built a small app so anyone can check a name in one click.</p>
+          <div class="project-lead">
+            <div class="visual">
+              <div class="shot">
+                <a class="zoom" href="images/baby-name-life-cycles.webp" title="Open full size"><img src="images/baby-name-life-cycles.webp" alt="Four line charts showing average baby-name popularity paths from 1992 to 2024, each name scaled to its own peak: Declining since 1992 (583 names), Steady then fading (618), Peaked around 2012 (646), and Rising now (770)." width="1641" height="1020" loading="lazy" /></a>
+                <p class="shot-cap"><b>Four life-cycle curves.</b> The average path of each group of names, 1992 to 2024, each name scaled to its own peak.</p>
+              </div>
+            </div>
+            <div class="lead-side">
+              <p class="takeaway">Four life cycles across 2,617 names.<span>The biggest group (770 names) is still rising. The app gives a one-click answer for any name and state: Rising, Peaked, Declining, Steady or Mixed, with state and national trends side by side.</span></p>
+              <p class="question"><b>Question:</b> If you were naming a baby tomorrow, would you pick a name that is rising or one that has already peaked? Can names be grouped into distinct popularity life cycles?</p>
+              <div class="tags"><span class="tag">R</span><span class="tag">R Shiny</span><span class="tag">K-means</span><span class="tag">SSA data</span></div>
+              <div class="proj-links"><a class="btn small" href="https://mluellen.shinyapps.io/name_checker/">Try the Name Checker</a></div>
+            </div>
+          </div>
+          <details class="more"><summary>How I did it and what it can't tell you</summary>
+            <div class="details">
+            <h4>Why it matters</h4>
+            <p>Parents care whether a name will feel common or rare in five years. The same life-cycle question applies to products and brands: rising, peaked, steady or fading.</p>
+            <h4>How I did it</h4>
+            <ul>
+              <li><b>Data:</b> Social Security Administration baby names by state, for the nine presidential election years from 1992 to 2024.</li>
+              <li>Each name and sex becomes nine numbers: its share of births in each year, divided by its own peak. That way K-means groups names by shape, not size.</li>
+              <li>k chosen by elbow and silhouette; stability checks across three ways of handling suppressed small counts; a 1,000-birth cutoff.</li>
+            </ul>
+            <h4>What it can't tell you</h4>
+            <ul>
+              <li>Election years only (every 4 years), so short fads between them are invisible.</li>
+              <li>The SSA suppresses names with fewer than 5 births in a state.</li>
+              <li>Clusters describe the shape of the past. They aren't a forecast.</li>
+              <li>"Jordan, F" and "Jordan, M" count as separate names.</li>
+            </ul>
+          </div></details>
+        </article>
+
+        <article class="project" id="icp" aria-labelledby="icp-title">
+          <span class="project-num">Personal build · Phase 1 complete</span>
+          <h3 id="icp-title">ICP Finder: lead discovery for a sales rep</h3>
+          <p class="opening">I did this by hand at TIFIN, then built an agent that does it. At TIFIN I built the ICP model behind our prospecting from about 400 advisors and hundreds of thousands of usage records, so reps worked a defined target list instead of cold outreach.</p>
+          <div class="project-lead">
+            <div class="visual">
+              <div class="shot">
+                <a class="zoom" href="images/icp-finder-pipeline.webp" title="Open full size"><img src="images/icp-finder-pipeline.webp" alt="Five-step pipeline diagram for ICP Finder: SEC data, filter, research, queue, call, with a row of guardrails underneath covering published contacts only, do-not-call checks, and no auto-send." width="1800" height="625" loading="lazy" /></a>
+                <p class="shot-cap"><b>The pipeline, in five steps.</b> From the free SEC adviser file to a ranked call queue, with guardrails under every step.</p>
+              </div>
+            </div>
+            <div class="lead-side">
+              <p class="takeaway">Ten target firms, researched and queued, for $0 in API costs.<span>Phase 1 run, Dec 1, 2026. Every record carries a fit score, the reason it fits, and evidence links. I checked each one against the do-not-call list before it entered the queue.</span></p>
+              <p class="question"><b>Question:</b> Can an agent do a sales rep's list-building (finding firms that fit the ideal customer profile, checking them, and putting them in a ranked call queue), so the rep only does the talking?</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">AI agents</span><span class="tag">SEC Form ADV</span><span class="tag">Web research</span></div>
+              <div class="proj-links"><a class="btn small" href="https://github.com/matthewluellen-crypto/icp-finder">View the code</a></div>
+            </div>
+          </div>
+          <details class="more"><summary>How I did it and what it can't tell you</summary>
+            <div class="details">
+            <h4>Why it matters</h4>
+            <p>Today this work runs on expensive enrichment tools or static databases that decay. ICP Finder starts where those tools stop: it reads each firm's own site and checks what it finds.</p>
+            <h4>How I did it</h4>
+            <ul>
+              <li><b>Data:</b> the SEC Form ADV firm roster (public, monthly), plus each firm's own website. I read the home page, up to 5 pages and 2 PDFs, and I respect robots.txt.</li>
+              <li>A structured ICP spec the rep confirms, then filtering on the SEC data and live-web discovery.</li>
+              <li>A fact is kept only if the quoted text is really on the cited page.</li>
+              <li>Contact rules: published details only. No guessing, no bought data.</li>
+              <li>A fit score with a breakdown and a one-line reason, product-first email copy with its rules enforced in code, a do-not-call check, then a manual-dial terminal queue.</li>
+            </ul>
+            <h4>What it can't tell you</h4>
+            <ul>
+              <li>It's a Phase 1 prototype: a command-line tool with one hard-coded ICP, and the product is still a placeholder.</li>
+              <li>The published-only rule is strict. In the Dec 1 run, none of the 10 firms had a personal email published, and 3 had a general inbox. Most leads are call-first.</li>
+              <li>No real calls yet, so there's no conversion data.</li>
+            </ul>
+          </div></details>
+        </article>
+
+      </section>
+
+      <section id="all" aria-labelledby="grid-title">
+        <div class="grid-head">
+          <div><h2 id="grid-title">All projects</h2></div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="models" aria-pressed="false">Models &amp; analysis</button>
+            <button class="filter" type="button" data-filter="dashboards" aria-pressed="false">Dashboards</button>
+            <button class="filter" type="button" data-filter="apps" aria-pressed="false">Agents &amp; apps</button>
+            <button class="filter" type="button" data-filter="progress" aria-pressed="false">In progress</button>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card" data-type="models">
+            <h3>FreshBox Message Test (A/B Experiment)</h3>
+            <p class="q">Would a diet-flexibility message raise meal-kit sign-up intent by at least +5 points?</p>
+            <p class="shows">Randomized experiment (n = 700; 644 responses) analyzed with OLS and HC1 robust standard errors, balance checks, and subgroup interaction tests.</p>
+            <p class="finding">Finding: −1.93 pts (95% CI −4.32 to +0.46, p = 0.116), so I stayed with the standard message.</p>
+            <div class="meta"><span class="tag">R · Randomized A/B</span></div>
+          </article>
+          <article class="card" data-type="dashboards">
+            <h3>Where should the next warehouse go?</h3>
+            <p class="q">Which stores are worst served by the existing warehouses, and where would a new one help most?</p>
+            <p class="shows">A map of 5 Michigan stores and 3 warehouses, each store's straight-line (haversine) distance to its nearest warehouse, and the biggest coverage gap highlighted.</p>
+            <div class="meta"><span class="tag">R Shiny · leaflet</span></div>
+          </article>
+          <article class="card" data-type="apps">
+            <h3>Week Planner</h3>
+            <p class="q">Can one simple page show the week's calendar and to-dos together?</p>
+            <p class="shows">A day, week and month planner with Google Calendar sync and a to-do list, built as a single page.</p>
+            <div class="meta"><span class="tag">HTML / JavaScript</span></div>
+          </article>
+          <article class="card" data-type="apps">
+            <a class="zoom" href="images/margin-notes.webp" title="Open full size"><img class="thumb" src="images/margin-notes.webp" alt="Screenshot of the MBAn Margin Notes study site home page, listing the classes MBAn 501, 503, 556 and 557 with lesson and case counts." width="1440" height="900" loading="lazy" /></a>
+            <h3>MBAn Margin Notes</h3>
+            <p class="q">Can each class's slides become short lessons, worked cases and practice questions in plain English?</p>
+            <p class="shows">A study site for MBAn 501, 503 and 557: lessons, cases, practice, a cheat sheet and an "Ask a tutor" panel.</p>
+            <div class="meta"><span class="tag">HTML / JavaScript</span></div>
+          </article>
+          <article class="card" data-type="models">
+            <h3>U.S. Flight Delays</h3>
+            <p class="q">What drives U.S. flight delays and cancellations?</p>
+            <p class="shows">Delay causes and cancellation rates across carriers and airports, from 500K+ Bureau of Transportation Statistics flight records.</p>
+            <div class="meta"><span class="tag">Python · pandas</span></div>
+          </article>
+          <article class="card" data-type="models">
+            <h3>Bedtime App Use and Next-Day Fatigue</h3>
+            <p class="q">Which bedtime apps go with the most next-day fatigue?</p>
+            <p class="shows">Across 8,500 self-reported bedtime routines, short-form social apps tracked with the highest fatigue (4.2 out of 10), against 3.3 for news and reading.</p>
+            <p class="finding">Finding: short-form social apps tracked with the highest next-day fatigue.</p>
+            <div class="meta"><span class="tag">R · Radiant</span></div>
+          </article>
+          <article class="card" data-type="dashboards">
+            <h3>Tableau: on-time flights, and home values vs. police calls</h3>
+            <p class="q">How do carriers' on-time records compare, and do neighbourhood home values track police call volume?</p>
+            <p class="shows">Tableau dashboards from the MBAN 554 final presentation and worksheets.</p>
+            <div class="meta"><span class="tag">Tableau</span></div>
+          </article>
+          <article class="card" data-type="models">
+            <h3>Show-Level Revenue Drivers</h3>
+            <p class="team-line">Team: Team 10</p>
+            <p class="q">What drives revenue per show?</p>
+            <p class="shows">A regression of revenue on show-level factors, built in Excel.</p>
+            <div class="meta"><span class="tag">Excel</span></div>
+          </article>
+          <article class="card" data-type="models">
+            <h3>Bo Nix QBR: early season vs. the rest</h3>
+            <p class="q">Did the QB's play change after his first six games?</p>
+            <p class="shows">Weekly QBR, with the first 6 games compared against games 7 and later.</p>
+            <div class="meta"><span class="tag">R</span></div>
+          </article>
+          <article class="card" data-type="apps">
+            <h3>Resume Builder</h3>
+            <p class="q">Can a resume be rebuilt from code in seconds, in several versions, always on one page?</p>
+            <p class="shows">A Python builder that writes the data-analyst and sales resumes, checks the page count on every build, and made this site's phone-free resume PDF.</p>
+            <p class="finding">Finding: both resume versions come out at exactly one page on every build.</p>
+            <div class="meta"><span class="tag">Python · fpdf2</span></div>
+          </article>
+          <article class="card" data-type="apps" data-status="progress">
+            <h3>Options Bot</h3>
+            <p class="q">Can a small, fully rule-based options system run itself on paper, with every risk limit enforced in code?</p>
+            <p class="shows">Defined-risk credit spreads on a broad index ETF, roughly 16-delta, 30 to 45 days out; profit at 50% of credit, stop at 2×, close by 21 days. Paper account only. Live trading would need a separate manual sign-off.</p>
+            <p class="finding">Finding: no results claimed yet. It's paper only.</p>
+            <div class="meta"><span class="tag">Python · IBKR paper API (planned)</span><span class="status-tag prog">In progress</span></div>
+          </article>
+          <article class="card" data-type="models" data-status="progress">
+            <h3>Did Raising Speed Limits Cost Lives? (GA2)</h3>
+            <p class="q">Did highway deaths rise in the 24 states that raised speed limits after the 1995 repeal?</p>
+            <p class="shows">A difference-in-differences study using NHTSA FARS data, 1990 to 2000. The 1990 to 1995 panel was checked value by value against the raw NHTSA files (918 of 918 values match) and against the IIHS treatment table. Only 7 states never changed, and the counts aren't deaths per mile driven.</p>
+            <p class="finding">Finding: results not posted yet.</p>
+            <div class="meta"><span class="tag">Python · R</span><span class="status-tag prog">In progress</span></div>
+          </article>
+          <article class="card" data-type="models" data-status="progress">
+            <h3>Bet Slip</h3>
+            <p class="q">Can a model price a college football game better than the market?</p>
+            <p class="shows">A ridge regression on team ratings and efficiency stats, trained on 2023 to 2024 and tested on 2025 games it never saw. A bet slip page prices any matchup and a full parlay slip from the model, with no server and no files loaded. College football now, NFL next.</p>
+            <p class="finding">Finding: the latest version explains about 40 percent of the margin and misses by about 13 points a game.</p>
+            <div class="meta"><span class="tag">Python · scikit-learn</span><span class="status-tag prog">In progress</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="experience" aria-labelledby="cs-title">
+        <div class="grid-head">
+          <div><h2 id="cs-title">Work experience</h2></div>
+          <p class="section-note">The real dashboards, emails and proposals belong to the companies, so each image is an illustrative mock-up with made-up data, labelled that way.</p>
+        </div>
+        <div class="cs-grid">
+          <article class="cs-card">
+            <a class="zoom" href="images/mockup-revenue-dashboard.webp" title="Open full size"><img src="images/mockup-revenue-dashboard.webp" alt="Illustrative mock-up of a revenue dashboard layout with headline KPI tiles, a funnel by stage, and pipeline by channel. All data is made up." width="1800" height="1151" loading="lazy" /></a>
+            <div class="cs-body">
+              <span class="mock-label">Mock-up</span>
+              <h3>One view of revenue for TIFIN's leadership</h3>
+              <p class="q">Where is revenue coming from, and where is the funnel leaking, across every sales channel, in one view leadership trusts?</p>
+              <p class="take">It became the single view leadership used to read revenue progression: funnel performance, pipeline health and closed ARR across channels.</p>
+              <details class="more"><summary>Details</summary>
+            <div class="details">
+                <p>I defined funnel stages and channel attribution in CRM opportunity and activity data, then built Tableau dashboards for funnel conversion, pipeline health and closed ARR. Tools: Tableau, SQL, CRM data. Director of Sales and Success, Oct 2022 to Mar 2025. Limit: the dashboards and data belong to TIFIN, so this describes the work and shows a stand-in layout. I don't claim an impact number beyond adoption by leadership.</p>
+              </div></details>
+            </div>
+          </article>
+          <article class="cs-card">
+            <a class="zoom" href="images/mockup-outbound-email.webp" title="Open full size"><img src="images/mockup-outbound-email.webp" alt="Illustrative before-and-after of an outbound email's structure with placeholders only: before, a meeting ask; after, one detail from the prospect's own world followed by a short look at the product." width="1800" height="1017" loading="lazy" /></a>
+            <div class="cs-body">
+              <span class="mock-label">Mock-up</span>
+              <h3>Rebuilding outbound email around the product</h3>
+              <p class="q">Would prospects book more demos if the first email showed the product instead of asking for a meeting?</p>
+              <p class="take">Demo bookings rose 24%, and prospects arrived at calls already understanding the product.</p>
+              <details class="more"><summary>Details</summary>
+            <div class="details">
+                <p>I rewrote the outbound sequence around the product rather than the meeting ask, and tracked demo bookings (CRM sequences, email). The same product-first rule (show the product, don't ask for time) is now enforced in code in ICP Finder's email drafts. Limit: it's a before-and-after comparison, not a randomized test. Other changes in the same period could have contributed to the 24%.</p>
+              </div></details>
+            </div>
+          </article>
+          <article class="cs-card">
+            <a class="zoom" href="images/mockup-proposal.webp" title="Open full size"><img src="images/mockup-proposal.webp" alt="Illustrative mock-up of a one-page proposal layout showing client risk target, current portfolio risk and proposed portfolio risk side by side. All values are placeholders." width="1800" height="1028" loading="lazy" /></a>
+            <div class="cs-body">
+              <span class="mock-label">Mock-up</span>
+              <h3>Client risk capacity &amp; alignment sequencing (Nitrogen)</h3>
+              <p class="q">Would advisors engage faster if outreach and proposals led with client risk capacity alongside risk preference, backed by a two-minute video?</p>
+              <p class="take">Proposal-to-close conversion rose 15% by leading with how advisors get a client risk target (capacity + preference) and a two-minute walkthrough video.</p>
+              <details class="more"><summary>Details</summary>
+            <div class="details">
+                <p>Advisors used Nitrogen to build a risk profile on their clients (measuring risk capacity, not just risk preference) and wanted to see how each client's portfolio lined up against that target. I built outbound sequencing around that exact hook (how advisors use it for client capacity, preference, and alignment, paired with a two-minute walkthrough video) alongside one-page custom proposals built from usage and segmentation data across 200+ accounts. Account Executive at Nitrogen Wealth (formerly Riskalyze), May to Sep 2025. Limit: before-and-after comparison over a short tenure, not a controlled test; client data belongs to Nitrogen.</p>
+              </div></details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div><h2 id="about-title">About</h2></div>
+        <div class="about-body">
+          <p class="lede">I'm finishing a Master of Business Analytics at Michigan Ross (May 2027), after seven years in fintech: at TIFIN, Nitrogen Wealth (formerly Riskalyze), Personal Capital, and as a credit analyst at California Bank &amp; Trust.</p>
+          <p>At TIFIN I built the ICP model behind our prospecting, and reps worked from that list every day. That's the work I keep coming back to: a model is only useful if someone acts on it.</p>
+          <p>Seven years of sales and customer operations work is also why the tools I build have guardrails in them from the start. Nothing contacts a prospect on its own; ICP Finder's calls are dialed by hand. A fact is kept only if the quoted text is really on the cited page, do-not-call lists get checked, and the agents run read-only.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="shell footer-inner">
+      <h2>Let's connect</h2>
+      <p>I'm looking for Analytics and Sales / GTM roles starting between March and May 2027.</p>
+      <div class="hero-actions">
+        <a class="btn maize" href="mailto:matthewluellen@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/matthewluellen">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/matthewluellen-crypto">GitHub</a>
+        <a class="btn ghost" href="Matthew_Luellen_Resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
