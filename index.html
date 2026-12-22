@@ -127,7 +127,7 @@
             <ul>
               <li>Runs 100% locally on macOS with Python's standard library (no cloud backend, no third-party database, source files kept read-only).</li>
               <li>Shapes one plain ask into a clean brief on top ("The prompt") with the full prompt tucked underneath so there is never a wall of text.</li>
-              <li>Splits Planner, Builder, and Checker across separate local model runners (Claude, Gemini, Codex), with a deterministic Python number-trace check that overrules a PASS whenever a number cannot be traced to the source file.</li>
+              <li>Splits Planner, Builder, and Checker across separate AI models (Claude, Gemini, Codex), run through command-line tools on your Mac, with a deterministic Python number-trace check that overrules a PASS whenever a number cannot be traced to the source file.</li>
               <li>Uses a proof-based debate loop: Round 1 blind check, explicit "Changed X because Y" / "Kept X because Y" lines, and a clickable tie-breaker pause whenever models hit a human preference trade-off.</li>
               <li>Guardrails everywhere: same-model runs are labeled with an amber "Same-model check" badge (never called independent), rate limits are labeled plainly, and unchecked replies are marked "Not checked".</li>
             </ul>
