@@ -183,11 +183,12 @@ footer :focus-visible { outline-color: var(--maize); }
   .shell { width: calc(100% - 32px); }
   .header-inner { flex-wrap: wrap; gap: 0 16px; padding: 8px 0 4px; }
   .theme-btn { margin-left: auto; }
-  .site-nav { order: 3; width: 100%; margin: 0; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+  .site-nav a { font-size: .86rem; }
+  .site-nav { order: 3; width: 100%; margin: 0; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 40px 0 48px; }
   .hero-side { display: flex; align-items: center; gap: 16px; }
   .portrait { width: 112px; }
-  .ross-logo { width: 190px; margin: 0; }
+  .ross-logo { flex: 0 1 190px; width: auto; min-width: 0; margin: 0; }
   .stat { padding: 22px 14px; }
   .work-head, .grid-head { padding-top: 52px; }
   .project { padding: 40px 0 44px; }
