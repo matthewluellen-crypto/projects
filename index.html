@@ -125,7 +125,7 @@
             <div class="details">
             <h4>How it works</h4>
             <ul>
-              <li>Runs 100% locally on macOS with Python's standard library (no cloud backend, no third-party database, source files kept read-only).</li>
+              <li>The app runs on your Mac with Python's standard library (no server of its own, no third-party database, source files kept read-only). The AI models run in the cloud and get excerpts of your file, not the whole file.</li>
               <li>Shapes one plain ask into a clean brief on top ("The prompt") with the full prompt tucked underneath so there is never a wall of text.</li>
               <li>Splits Planner, Builder, and Checker across separate AI models (Claude, Gemini, Codex), run through command-line tools on your Mac, with a deterministic Python number-trace check that overrules a PASS whenever a number cannot be traced to the source file.</li>
               <li>Uses a proof-based debate loop: Round 1 blind check, explicit "Changed X because Y" / "Kept X because Y" lines, and a clickable tie-breaker pause whenever models hit a human preference trade-off.</li>
